@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Steam Tools</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+  <style>
+    :root{--bg:#171d25;--card:#1e2a3a;--border:#2a475e;--text:#c6d4df;--dim:#8f98a0;--bright:#fff;--accent:#66c0f4;--radius:6px}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+    h1{color:var(--bright);font-size:28px;margin-bottom:6px}
+    .sub{color:var(--dim);font-size:14px;margin-bottom:40px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;width:100%;max-width:600px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;text-decoration:none;color:var(--text);transition:.2s}
+    .card:hover{border-color:var(--accent);transform:translateY(-2px)}
+    .card h2{color:var(--bright);font-size:16px;margin-bottom:6px}
+    .card p{font-size:13px;color:var(--dim)}
+    .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:3px;margin-top:10px}
+    .done{background:#1a6b9e;color:var(--accent)}
+    .soon{background:#3a2a1a;color:var(--orange,#e6a029)}
+    footer{margin-top:40px;font-size:12px;color:var(--dim)}
+    footer a{color:var(--accent);text-decoration:none}
+  </style>
+</head>
+<body>
+  <h1>Steam Tools</h1>
+  <p class="sub">Open-source Steam utilities — browser ready, no install needed.</p>
+  <div class="grid">
+    <a class="card" href="steam-calculator/">
+      <h2>Account Calculator</h2>
+      <p>Calculate your Steam account value, playtime stats, and full Steam ID info.</p>
+      <span class="tag done">Available</span>
+    </a>
+    <a class="card" href="#" onclick="return false" style="opacity:.5;cursor:default">
+      <h2>ID Lookup</h2>
+      <p>Convert any Steam ID format, check bans, and view profile details.</p>
+      <span class="tag soon">Coming Soon</span>
+    </a>
+    <a class="card" href="#" onclick="return false" style="opacity:.5;cursor:default">
+      <h2>Game Compare</h2>
+      <p>Compare game libraries between two Steam accounts.</p>
+      <span class="tag soon">Coming Soon</span>
+    </a>
+    <a class="card" href="#" onclick="return false" style="opacity:.5;cursor:default">
+      <h2>Achievements</h2>
+      <p>Visualize achievement completion rates across your library.</p>
+      <span class="tag soon">Coming Soon</span>
+    </a>
+  </div>
+  <footer>
+    <p>Open source on <a href="https://github.com" target="_blank">GitHub</a> · Not affiliated with Valve or Steam.</p>
+  </footer>
+</body>
+</html>

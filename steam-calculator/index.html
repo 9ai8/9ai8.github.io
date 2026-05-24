@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Steam Account Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-left">
+        <div class="header-logo">S</div>
+        <div>
+          <h1 data-i18n="title">Steam Account Calculator</h1>
+          <p data-i18n="subtitle">Calculate the value of your Steam account</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <select id="langSelect" class="lang-select">
+          <option value="en">English</option>
+          <option value="zh-CN">简体中文</option>
+          <option value="zh-TW">繁體中文</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+        </select>
+        <button id="settingsBtn" class="btn-icon" title="Settings">⚙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Search -->
+    <section class="search-section">
+      <div class="search-row">
+        <div class="input-group">
+          <input type="text" id="steamId" data-i18n="inputPlaceholder">
+        </div>
+        <button id="calcBtn" class="btn" data-i18n="calculate">Calculate</button>
+        <button id="demoBtn" class="btn btn-secondary" data-i18n="demo">Demo</button>
+      </div>
+      <div class="api-key-row">
+        <div class="input-group">
+          <input type="password" id="apiKey" data-i18n="apiKeyPlaceholder">
+        </div>
+      </div>
+      <div class="api-key-hint">
+        <span data-i18n="apiKeyHint">Get your free API key from</span>
+        <a href="https://steamcommunity.com/dev/apikey" target="_blank">steamcommunity.com/dev/apikey</a>
+      </div>
+      <div id="statusBar" class="status-bar"></div>
+      <div id="progressBar" class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+    </section>
+
+    <!-- Results -->
+    <div class="results">
+      <!-- Profile -->
+      <section class="profile-card">
+        <img id="profileAvatar" class="profile-avatar" src="" alt="">
+        <div class="profile-info">
+          <h2 id="profileName"></h2>
+          <div id="profileMeta" class="profile-meta"></div>
+        </div>
+      </section>
+
+      <!-- Steam ID Info -->
+      <section class="steamid-section" id="steamIdInfo"></section>
+
+      <!-- Stats Panel - SteamDB Style -->
+      <section class="stats-panel" id="statsPanel"></section>
+
+      <!-- Game Table -->
+      <section class="table-section">
+        <div class="table-header">
+          <h3 data-i18n="gameList">Game Library</h3>
+          <div class="table-controls">
+            <div class="filter-btns">
+              <button class="filter-btn active" data-filter="all" data-i18n="showAll">All</button>
+              <button class="filter-btn" data-filter="played" data-i18n="showPlayed">Played</button>
+              <button class="filter-btn" data-filter="notplayed" data-i18n="showNotPlayed">Not Played</button>
+            </div>
+            <input type="text" id="tableSearch" class="search-input" data-i18n="search">
+          </div>
+        </div>
+        <table class="game-table">
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+        <div id="tableFooter" class="table-footer"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p data-i18n="disclaimer">Prices are estimates. Not affiliated with Valve or Steam.</p>
+    <p data-i18n="poweredBy">Powered by Steam Web API</p>
+  </footer>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-overlay">
+    <div class="modal">
+      <h3 data-i18n="settings">Settings</h3>
+      <div class="form-group">
+        <label data-i18n="proxyUrl">CORS Proxy URL</label>
+        <input type="text" id="settingsProxy" placeholder="https://api.allorigins.win/raw?url=">
+        <div class="hint" data-i18n="proxyHint">Required for GitHub Pages. Leave empty for local use.</div>
+        <div class="hint" style="margin-top:2px">
+          Proxies: <code>https://api.allorigins.win/raw?url=</code> |
+          Self-host: deploy <code>cf-worker-proxy.js</code> to Cloudflare Workers (free)
+        </div>
+      </div>
+      <div class="form-group">
+        <label data-i18n="currency">Currency</label>
+        <select id="settingsCurrency">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="CNY">CNY (¥)</option>
+          <option value="JPY">JPY (¥)</option>
+          <option value="KRW">KRW (₩)</option>
+          <option value="TWD">TWD (NT$)</option>
+          <option value="RUB">RUB (₽)</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button id="settingsCancel" class="btn btn-secondary" data-i18n="cancel">Cancel</button>
+        <button id="settingsSave" class="btn" data-i18n="save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
